@@ -1,3 +1,4 @@
+import 'package:fitness_tracker/data/models/workout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/workout_provider.dart';
@@ -12,22 +13,24 @@ class ProfilePage extends ConsumerWidget {
     return '${hrs}h';
   }
 
-  int _calculateTotalVolume(List workouts) {
-    return workouts.fold<int>(0, (sum, workout) {
-      return sum + workout.exercises.fold<int>(0, (exSum, exercise) {
-        return exSum + exercise.sets.fold<int>(0, (setSum, set) {
-          return setSum + (set.weight * set.reps).toInt();
+  int _calculateTotalVolume(List<Workout> workouts) {
+    return workouts.fold<double>(0.0, (sum, workout) {
+      return sum + workout.exercises.fold<double>(0.0, (exSum, exercise) {
+        return exSum + exercise.sets.fold<double>(0.0, (setSum, set) {
+          // Only count volume for completed sets
+          if (!set.isCompleted) return setSum;
+          return setSum + (set.weight * set.reps);
         });
       });
-    });
+    }).toInt();
   }
 
-  int _calculateTotalDuration(List workouts) {
+  int _calculateTotalDuration(List<Workout> workouts) {
     return workouts.fold<int>(
         0, (sum, workout) => sum + workout.durationSeconds);
   }
 
-  String _getFavoriteExercise(List workouts) {
+  String _getFavoriteExercise(List<Workout> workouts) {
     if (workouts.isEmpty) return 'None yet';
 
     final exerciseCounts = <String, int>{};
@@ -166,7 +169,7 @@ class ProfilePage extends ConsumerWidget {
                         ),
                         const Spacer(),
                         Text(
-                          '${(totalVolume / 1000).round()}k',
+                          '${(totalVolume / 1000).toStringAsFixed(1)}k',
                           style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,

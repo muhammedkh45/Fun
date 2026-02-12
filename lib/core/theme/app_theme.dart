@@ -21,13 +21,13 @@ class AppTheme {
       
       scaffoldBackgroundColor: AppColors.background,
       
-      cardTheme: const CardThemeData(
+      cardTheme: CardThemeData(
         color: AppColors.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: AppColors.surface),
+          side: const BorderSide(color: AppColors.surface),
         ),
       ),
       

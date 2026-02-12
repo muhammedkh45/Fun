@@ -1,3 +1,4 @@
+import 'package:fitness_tracker/data/models/workout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -123,14 +124,16 @@ class HomePage extends ConsumerWidget {
     );
   }
 
-  int _calculateTotalVolume(List workouts) {
-    return workouts.fold<int>(0, (sum, workout) {
-      return sum + workout.exercises.fold<int>(0, (exSum, exercise) {
-        return exSum + exercise.sets.fold<int>(0, (setSum, set) {
-          return setSum + (set.weight * set.reps).toInt();
+  int _calculateTotalVolume(List<Workout> workouts) {
+    return workouts.fold<double>(0.0, (sum, workout) {
+      return sum + workout.exercises.fold<double>(0.0, (exSum, exercise) {
+        return exSum + exercise.sets.fold<double>(0.0, (setSum, set) {
+          // Usually, we only count volume for completed sets
+          if (!set.isCompleted) return setSum;
+          return setSum + (set.weight * set.reps);
         });
       });
-    });
+    }).toInt();
   }
 
   int _calculateStreak(List workouts) {

@@ -1,4 +1,4 @@
-import 'exercise_category.dart';
+import '../../data/models/exercise_category.dart';
 
 class ExerciseDatabase {
   static const Map<ExerciseCategory, List<String>> exercises = {
